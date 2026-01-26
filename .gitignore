@@ -1,0 +1,51 @@
+# 依赖
+node_modules/
+package-lock.json
+
+# 数据库
+*.db
+*.sqlite
+*.sqlite3
+
+# 环境变量
+.env
+.env.local
+
+# 日志
+logs/
+*.log
+npm-debug.log*
+
+# 操作系统
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 临时文件
+*.tmp
+*.temp
+
+# 操作手册和内部文档（不包含主README）
+操作手册.md
+操作手册.txt
+操作说明.md
+使用手册.md
+内部文档.md
+*.操作手册.*
+*.使用说明.*
+
+# 备份文件
+*.bak
+*.backup
+*_backup.*
+*_old.*
+
+# 用户数据（避免上传个人数据）
+word_memory_data_*.json
+user_data_*.json
+backups/

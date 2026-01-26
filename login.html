@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>登录 - 多语言单词背诵系统</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="login.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="login-container">
+      <div class="login-box">
+        <div class="login-header">
+          <i class="fas fa-book"></i>
+          <h1>多语言单词背诵系统</h1>
+          <p>欢迎回来，请登录您的账户</p>
+        </div>
+
+        <form id="loginForm" class="login-form">
+          <div class="form-group">
+            <label for="username">
+              <i class="fas fa-user"></i> 用户名
+            </label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              placeholder="请输入用户名"
+              required
+              autocomplete="username"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password">
+              <i class="fas fa-lock"></i> 密码
+            </label>
+            <div class="password-input-wrapper">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="请输入密码"
+                required
+                autocomplete="current-password"
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                id="togglePassword"
+              >
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-options">
+            <label class="remember-me">
+              <input type="checkbox" id="rememberMe" />
+              <span>记住我</span>
+            </label>
+            <a href="#" class="forgot-password" id="forgotPassword">
+              忘记密码？
+            </a>
+          </div>
+
+          <button type="submit" class="btn-login">
+            <i class="fas fa-sign-in-alt"></i> 登录
+          </button>
+        </form>
+
+        <div class="login-divider">
+          <span>或</span>
+        </div>
+
+        <div class="register-link">
+          <p>
+            还没有账户？
+            <a href="#" id="registerLink">立即注册</a>
+          </p>
+        </div>
+
+        <div id="loginMessage" class="login-message"></div>
+      </div>
+
+      <!-- 注册模态框 -->
+      <div id="registerModal" class="modal">
+        <div class="modal-content">
+          <span class="close-modal">&times;</span>
+          <h2><i class="fas fa-user-plus"></i> 注册新账户</h2>
+          <form id="registerForm" class="register-form">
+            <div class="form-group">
+              <label for="regUsername">
+                <i class="fas fa-user"></i> 用户名
+              </label>
+              <input
+                type="text"
+                id="regUsername"
+                name="username"
+                placeholder="请输入用户名（3-20个字符）"
+                required
+                minlength="3"
+                maxlength="20"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="regEmail">
+                <i class="fas fa-envelope"></i> 邮箱
+              </label>
+              <input
+                type="email"
+                id="regEmail"
+                name="email"
+                placeholder="请输入邮箱地址"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="regPassword">
+                <i class="fas fa-lock"></i> 密码
+              </label>
+              <input
+                type="password"
+                id="regPassword"
+                name="password"
+                placeholder="请输入密码（至少6个字符）"
+                required
+                minlength="6"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="regConfirmPassword">
+                <i class="fas fa-lock"></i> 确认密码
+              </label>
+              <input
+                type="password"
+                id="regConfirmPassword"
+                name="confirmPassword"
+                placeholder="请再次输入密码"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label>
+                <i class="fas fa-question-circle"></i> 密保问题
+              </label>
+              <div id="securityQuestionsContainer">
+                <div class="security-question-item">
+                  <div class="security-question-row">
+                    <input
+                      type="text"
+                      class="security-question-input"
+                      placeholder="请自定义您的密保问题（例如：您出生在哪里？）"
+                      minlength="5"
+                      maxlength="100"
+                      required
+                    />
+                    <input
+                      type="text"
+                      class="security-answer-input"
+                      placeholder="请输入密保答案"
+                      minlength="2"
+                      required
+                    />
+                    <button
+                      type="button"
+                      class="btn-remove-question"
+                      onclick="loginSystem.removeSecurityQuestion(this)"
+                      style="display: none;"
+                    >
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="btn-add-question"
+                onclick="loginSystem.addSecurityQuestion()"
+              >
+                <i class="fas fa-plus"></i> 添加密保问题
+              </button>
+              <small class="form-hint"
+                >建议设置至少一个只有您知道答案的问题，最多可设置5个</small
+              >
+            </div>
+
+            <button type="submit" class="btn-register">
+              <i class="fas fa-user-plus"></i> 注册
+            </button>
+          </form>
+          <div id="registerMessage" class="register-message"></div>
+        </div>
+      </div>
+
+      <!-- 忘记密码模态框 -->
+      <div id="forgotPasswordModal" class="modal">
+        <div class="modal-content">
+          <span class="close-modal-forgot">&times;</span>
+          <h2><i class="fas fa-key"></i> 找回密码</h2>
+          <p class="forgot-password-hint">
+            请输入您的邮箱和密保答案来重置密码
+          </p>
+          <form id="forgotPasswordForm" class="forgot-password-form">
+            <div class="form-group">
+              <label for="forgotEmail">
+                <i class="fas fa-envelope"></i> 邮箱
+              </label>
+              <input
+                type="email"
+                id="forgotEmail"
+                name="email"
+                placeholder="请输入注册时使用的邮箱"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="forgotSecurityQuestionSelect">
+                <i class="fas fa-question-circle"></i> 选择密保问题
+              </label>
+              <select
+                id="forgotSecurityQuestionSelect"
+                name="securityQuestionSelect"
+                required
+              >
+                <option value="">请先输入邮箱</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="selectedQuestionDisplay" style="display: none;">
+              <label>
+                <i class="fas fa-question-circle"></i> 您选择的密保问题
+              </label>
+              <input
+                type="text"
+                id="forgotSecurityQuestion"
+                name="securityQuestion"
+                placeholder="密保问题"
+                readonly
+                style="background-color: #f7fafc; cursor: not-allowed;"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="forgotSecurityAnswer">
+                <i class="fas fa-key"></i> 密保答案
+              </label>
+              <input
+                type="text"
+                id="forgotSecurityAnswer"
+                name="securityAnswer"
+                placeholder="请输入密保答案"
+                required
+              />
+            </div>
+
+            <div class="form-group" id="newPasswordGroup" style="display: none;">
+              <label for="newPassword">
+                <i class="fas fa-lock"></i> 新密码
+              </label>
+              <input
+                type="password"
+                id="newPassword"
+                name="newPassword"
+                placeholder="请输入新密码（至少6个字符）"
+                minlength="6"
+              />
+            </div>
+
+            <div
+              class="form-group"
+              id="confirmNewPasswordGroup"
+              style="display: none;"
+            >
+              <label for="confirmNewPassword">
+                <i class="fas fa-lock"></i> 确认新密码
+              </label>
+              <input
+                type="password"
+                id="confirmNewPassword"
+                name="confirmNewPassword"
+                placeholder="请再次输入新密码"
+                minlength="6"
+              />
+            </div>
+
+            <button type="submit" class="btn-forgot-password" id="forgotPasswordBtn">
+              <i class="fas fa-check"></i> 验证并重置密码
+            </button>
+          </form>
+          <div id="forgotPasswordMessage" class="forgot-password-message"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="login.js"></script>
+  </body>
+</html>
+

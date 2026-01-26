@@ -1,0 +1,592 @@
+/* 登录页面样式 - 现代化简洁设计 */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: #f5f5f5;
+}
+
+.login-box {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  padding: 40px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.login-header i {
+  font-size: 2.5rem;
+  color: #1a1a1a;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.login-header h1 {
+  color: #1a1a1a;
+  font-size: 1.75rem;
+  margin-bottom: 8px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.login-header p {
+  color: #666;
+  font-size: 14px;
+}
+
+.login-form {
+  margin-bottom: 20px;
+}
+
+.login-form .form-group {
+  margin-bottom: 20px;
+}
+
+.login-form label {
+  display: block;
+  color: #1a1a1a;
+  font-weight: 500;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.login-form label i {
+  margin-right: 8px;
+  color: #666;
+}
+
+.login-form input[type="text"],
+.login-form input[type="password"],
+.login-form input[type="email"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e0e0e0;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+  font-family: inherit;
+  background: #ffffff;
+}
+
+.login-form input:focus {
+  outline: none;
+  border-color: #1a1a1a;
+}
+
+.password-input-wrapper {
+  position: relative;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 5px;
+  transition: color 0.2s ease;
+}
+
+.password-toggle:hover {
+  color: #1a1a1a;
+}
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: #1a1a1a;
+}
+
+.remember-me input[type="checkbox"] {
+  margin-right: 8px;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #1a1a1a;
+}
+
+.forgot-password {
+  color: #1a1a1a;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.forgot-password:hover {
+  color: #666;
+  text-decoration: underline;
+}
+
+.btn-login {
+  width: 100%;
+  padding: 12px;
+  background: #1a1a1a;
+  color: white;
+  border: 1px solid #1a1a1a;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-login:hover {
+  background: #333;
+  border-color: #333;
+}
+
+.btn-login:active {
+  transform: translateY(1px);
+}
+
+.login-divider {
+  text-align: center;
+  margin: 24px 0;
+  position: relative;
+}
+
+.login-divider::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 1px;
+  background: #e0e0e0;
+}
+
+.login-divider span {
+  background: #ffffff;
+  padding: 0 15px;
+  color: #999;
+  position: relative;
+  font-size: 13px;
+}
+
+.register-link {
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+}
+
+.register-link a {
+  color: #1a1a1a;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.register-link a:hover {
+  color: #666;
+  text-decoration: underline;
+}
+
+.login-message {
+  margin-top: 16px;
+  padding: 12px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  display: none;
+  border: 1px solid transparent;
+}
+
+.login-message.show {
+  display: block;
+  animation: fadeIn 0.2s ease;
+}
+
+.login-message.success {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border-color: #c8e6c9;
+}
+
+.login-message.error {
+  background: #ffebee;
+  color: #d32f2f;
+  border-color: #ffcdd2;
+}
+
+.login-message.info {
+  background: #f5f5f5;
+  color: #1a1a1a;
+  border-color: #e0e0e0;
+}
+
+/* 模态框样式 */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.2s ease;
+}
+
+.modal.show {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  padding: 40px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  animation: slideUp 0.3s ease-out;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.close-modal {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  font-size: 24px;
+  font-weight: 300;
+  color: #999;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  line-height: 1;
+}
+
+.close-modal:hover {
+  color: #1a1a1a;
+}
+
+.modal-content h2 {
+  color: #1a1a1a;
+  margin-bottom: 24px;
+  font-size: 1.5rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.modal-content h2 i {
+  color: #1a1a1a;
+  margin-right: 10px;
+}
+
+.register-form .form-group {
+  margin-bottom: 20px;
+}
+
+.register-form label {
+  display: block;
+  color: #1a1a1a;
+  font-weight: 500;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.register-form label i {
+  margin-right: 8px;
+  color: #666;
+}
+
+.register-form input,
+.register-form select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e0e0e0;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+  font-family: inherit;
+  background: #ffffff;
+}
+
+.register-form input:focus,
+.register-form select:focus {
+  outline: none;
+  border-color: #1a1a1a;
+}
+
+.form-hint {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: #666;
+  font-style: italic;
+}
+
+/* 密保问题样式 */
+#securityQuestionsContainer {
+  margin-bottom: 10px;
+}
+
+.security-question-item {
+  margin-bottom: 16px;
+}
+
+.security-question-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.security-question-input,
+.security-answer-input {
+  padding: 10px 12px;
+  border: 1px solid #e0e0e0;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+  font-family: inherit;
+  background: #ffffff;
+}
+
+.security-question-input:focus,
+.security-answer-input:focus {
+  outline: none;
+  border-color: #1a1a1a;
+}
+
+.btn-add-question {
+  width: 100%;
+  padding: 10px;
+  background: #ffffff;
+  color: #1a1a1a;
+  border: 1px dashed #e0e0e0;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.btn-add-question:hover {
+  background: #f5f5f5;
+  border-color: #d0d0d0;
+}
+
+.btn-remove-question {
+  padding: 10px 12px;
+  background: #ffffff;
+  color: #d32f2f;
+  border: 1px solid #e0e0e0;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+}
+
+.btn-remove-question:hover {
+  background: #ffebee;
+  border-color: #d32f2f;
+}
+
+@media (max-width: 768px) {
+  .security-question-row {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-remove-question {
+    width: 100%;
+  }
+}
+
+.btn-register {
+  width: 100%;
+  padding: 12px;
+  background: #1a1a1a;
+  color: white;
+  border: 1px solid #1a1a1a;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.btn-register:hover {
+  background: #333;
+  border-color: #333;
+}
+
+.register-message {
+  margin-top: 16px;
+  padding: 12px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  display: none;
+  border: 1px solid transparent;
+}
+
+.register-message.show {
+  display: block;
+  animation: fadeIn 0.2s ease;
+}
+
+.register-message.success {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border-color: #c8e6c9;
+}
+
+.register-message.error {
+  background: #ffebee;
+  color: #d32f2f;
+  border-color: #ffcdd2;
+}
+
+/* 忘记密码样式 */
+.forgot-password-hint {
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.forgot-password-form {
+  margin-top: 20px;
+}
+
+.close-modal-forgot {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  font-size: 24px;
+  font-weight: 300;
+  color: #999;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  line-height: 1;
+}
+
+.close-modal-forgot:hover {
+  color: #1a1a1a;
+}
+
+.btn-forgot-password {
+  width: 100%;
+  padding: 12px;
+  background: #1a1a1a;
+  color: white;
+  border: 1px solid #1a1a1a;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.btn-forgot-password:hover {
+  background: #333;
+  border-color: #333;
+}
+
+.forgot-password-message {
+  margin-top: 16px;
+  padding: 12px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  display: none;
+  border: 1px solid transparent;
+}
+
+.forgot-password-message.show {
+  display: block;
+  animation: fadeIn 0.2s ease;
+}
+
+.forgot-password-message.success {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border-color: #c8e6c9;
+}
+
+.forgot-password-message.error {
+  background: #ffebee;
+  color: #d32f2f;
+  border-color: #ffcdd2;
+}
+
+.forgot-password-message.info {
+  background: #f5f5f5;
+  color: #1a1a1a;
+  border-color: #e0e0e0;
+}
+
+/* 响应式设计 */
+@media (max-width: 480px) {
+  .login-box {
+    padding: 32px 24px;
+  }
+
+  .login-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .modal-content {
+    padding: 32px 24px;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
