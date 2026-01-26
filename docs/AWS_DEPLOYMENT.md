@@ -8,7 +8,7 @@
 
 #### 步骤1: 准备部署文件
 
-确保项目包含以下文件：
+确保 `backend/` 目录包含以下文件：
 - `server.js` - Express应用
 - `package.json` - Node.js依赖和配置
 - `Procfile` - 进程文件（用于Elastic Beanstalk）
@@ -36,7 +36,10 @@ aws configure
 #### 步骤4: 初始化Elastic Beanstalk
 
 ```bash
-# 在项目根目录
+# 进入backend目录
+cd backend
+
+# 初始化
 eb init
 
 # 选择：
@@ -50,6 +53,7 @@ eb init
 #### 步骤5: 创建环境并部署
 
 ```bash
+# 确保在backend目录内
 # 创建环境（使用免费层t2.micro）
 eb create word-memory-env --instance-type t2.micro
 
@@ -148,7 +152,7 @@ sudo npm install -g pm2
 #### 步骤5: 上传项目文件
 
 ```bash
-# 在本地使用scp上传
+# 在本地使用scp上传整个项目
 scp -i your-key.pem -r . ec2-user@your-ec2-ip:/home/ec2-user/word-memory
 ```
 
@@ -158,12 +162,15 @@ scp -i your-key.pem -r . ec2-user@your-ec2-ip:/home/ec2-user/word-memory
 # 进入项目目录
 cd /home/ec2-user/word-memory
 
+# 进入backend目录
+cd backend
+
 # 安装依赖
 npm install --production
 
 # 设置环境变量
 export JWT_SECRET=your-secret-key-here
-export DATABASE_PATH=/home/ec2-user/word-memory/word_memory.db
+export DATABASE_PATH=/home/ec2-user/word-memory/backend/word_memory.db
 export PORT=5000
 export NODE_ENV=production
 ```
@@ -171,6 +178,7 @@ export NODE_ENV=production
 #### 步骤7: 使用PM2运行应用
 
 ```bash
+# 确保在backend目录内
 # 启动应用
 pm2 start server.js --name word-memory
 
@@ -339,6 +347,9 @@ REGION="us-east-1"
 # 生成JWT密钥
 JWT_SECRET=$(node -e "console.log(require('crypto').randomBytes(32).toString('hex'))")
 
+# 进入backend目录
+cd backend
+
 # 初始化EB
 eb init -p node-18 $APP_NAME --region $REGION
 
@@ -387,6 +398,9 @@ pm2 list
 ### 数据库问题
 
 ```bash
+# 进入backend目录
+cd backend
+
 # 检查数据库文件权限
 ls -la word_memory.db
 

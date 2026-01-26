@@ -5,12 +5,17 @@
 ### 1. 安装依赖
 
 ```bash
+# 进入后端目录
+cd backend
+
+# 安装依赖
 npm install
 ```
 
 ### 2. 启动后端服务器
 
 ```bash
+# 在backend目录内
 npm start
 ```
 
@@ -18,7 +23,7 @@ npm start
 
 ### 3. 配置前端
 
-在 `index.html` 或 `login.html` 的 `<head>` 中添加：
+在 `frontend/login.html` 或 `frontend/index.html` 的 `<head>` 中添加：
 
 ```html
 <script>
@@ -32,7 +37,7 @@ npm start
 
 ### 4. 打开前端
 
-直接在浏览器中打开 `login.html` 或 `index.html`
+直接在浏览器中打开 `frontend/login.html` 或 `frontend/index.html`
 
 ### 5. 默认账户
 
@@ -78,6 +83,16 @@ eb open
 
 详细API文档请查看 [README_BACKEND.md](./README_BACKEND.md)
 
+## 📁 项目结构
+
+```
+WORDS MEMORY/
+├── frontend/     # 前端文件
+├── backend/      # 后端文件（在此目录运行npm命令）
+├── docs/         # 文档文件
+└── samples/      # 示例数据
+```
+
 ## ⚠️ 注意事项
 
 1. **生产环境必须修改JWT_SECRET**
@@ -106,6 +121,9 @@ node --version  # 需要 >= 14.0.0
 ### 数据库问题
 
 ```bash
+# 进入backend目录
+cd backend
+
 # 删除数据库重新初始化
 rm word_memory.db
 npm start

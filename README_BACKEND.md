@@ -5,6 +5,9 @@
 ### 本地开发
 
 ```bash
+# 进入backend目录
+cd backend
+
 # 安装依赖
 npm install
 
@@ -221,7 +224,7 @@ localStorage.setItem('dataStorageType', 'server');
 
 ### 在HTML中配置
 
-在 `index.html` 或 `login.html` 的 `<head>` 中添加：
+在 `frontend/index.html` 或 `frontend/login.html` 的 `<head>` 中添加：
 
 ```html
 <script>
@@ -282,6 +285,9 @@ localStorage.setItem('dataStorageType', 'server');
 ### 端口被占用
 
 ```bash
+# 进入backend目录
+cd backend
+
 # 修改端口
 export PORT=3000
 npm start
@@ -290,6 +296,9 @@ npm start
 ### 数据库错误
 
 ```bash
+# 进入backend目录
+cd backend
+
 # 删除数据库文件重新初始化
 rm word_memory.db
 npm start
@@ -298,6 +307,9 @@ npm start
 ### 依赖安装失败
 
 ```bash
+# 进入backend目录
+cd backend
+
 # 清除缓存
 npm cache clean --force
 

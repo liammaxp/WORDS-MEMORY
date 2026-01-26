@@ -52,7 +52,7 @@ A comprehensive multi-language word memory system with multi-user support, multi
 
 #### Option 1: Frontend Only Mode (No Server Required)
 
-1. Simply open `login.html` or `index.html` in your browser
+1. Simply open `frontend/login.html` or `frontend/index.html` in your browser
 2. Login with default account: `admin` / `admin123`
 3. Start using!
 
@@ -61,6 +61,9 @@ A comprehensive multi-language word memory system with multi-user support, multi
 ##### 1. Start Backend Server
 
 ```bash
+# Navigate to backend directory
+cd backend
+
 # Install dependencies
 npm install
 
@@ -72,7 +75,7 @@ Server will run on `http://localhost:5000`
 
 ##### 2. Configure Frontend
 
-Add to the `<head>` section of `login.html`:
+Add to the `<head>` section of `frontend/login.html`:
 
 ```html
 <script>
@@ -86,7 +89,7 @@ Add to the `<head>` section of `login.html`:
 
 ##### 3. Open Frontend
 
-Open `login.html` in your browser, register a new account or login with the default account.
+Open `frontend/login.html` in your browser, register a new account or login with the default account.
 
 ### 📖 Usage Guide
 
@@ -131,13 +134,16 @@ Open `login.html` in your browser, register a new account or login with the defa
 
 The system supports deployment to AWS free tier. For detailed deployment guide, see:
 
-- [AWS Deployment Guide](./AWS_DEPLOYMENT.md)
-- [Quick Start Guide](./QUICK_START.md)
+- [AWS Deployment Guide](./docs/AWS_DEPLOYMENT.md)
+- [Quick Start Guide](./docs/QUICK_START.md)
 - [Backend API Documentation](./README_BACKEND.md)
 
 #### Quick Deployment
 
 ```bash
+# Navigate to backend directory
+cd backend
+
 # Using Elastic Beanstalk
 eb init
 eb create word-memory-env --instance-type t2.micro
@@ -149,28 +155,40 @@ eb deploy
 
 ```
 WORDS MEMORY/
-├── Frontend Files
-│   ├── index.html          # Main page
-│   ├── login.html          # Login page
-│   ├── styles.css          # Main styles
-│   ├── login.css           # Login page styles
-│   ├── script.js           # Main logic
-│   ├── login.js            # Login logic
-│   └── data.js             # Data management
-├── Backend Files
-│   ├── server.js           # Express server
-│   ├── package.json        # Node.js dependencies
-│   └── Procfile            # Deployment config
-├── Documentation
-│   ├── README.md           # This file
-│   ├── README_EN.md        # English documentation
-│   ├── README_BACKEND.md   # Backend API docs
-│   ├── AWS_DEPLOYMENT.md   # AWS deployment guide
-│   └── QUICK_START.md      # Quick start guide
-└── Sample Data
-    ├── sample_words.json
-    ├── sample_words.csv
-    └── sample_words.txt
+├── frontend/              # Frontend Files
+│   ├── index.html         # Main page
+│   ├── login.html         # Login page
+│   ├── admin.html         # Admin page
+│   ├── excel-converter.html  # Excel converter page
+│   ├── styles.css         # Main styles
+│   ├── login.css          # Login page styles
+│   ├── converter-styles.css  # Converter styles
+│   ├── script.js          # Main logic
+│   ├── login.js          # Login logic
+│   ├── admin.js          # Admin logic
+│   ├── converter-script.js  # Converter logic
+│   └── data.js           # Data management
+│
+├── backend/               # Backend Files
+│   ├── server.js          # Express server
+│   ├── package.json       # Node.js dependencies
+│   └── Procfile           # Deployment config
+│
+├── docs/                  # Documentation
+│   ├── AWS_DEPLOYMENT.md  # AWS deployment guide
+│   ├── QUICK_START.md     # Quick start guide
+│   └── converter-README.md  # Converter docs
+│
+├── samples/               # Sample Data Files
+│   ├── sample_words.json  # JSON format example
+│   ├── sample_words.csv   # CSV format example
+│   ├── sample_words.txt   # TXT format example
+│   └── sample_excel_words.csv  # Excel example
+│
+├── README.md              # This file (main documentation)
+├── README_BACKEND.md      # Backend API documentation
+├── .gitignore             # Git ignore file
+└── data.json              # Data config file (optional)
 ```
 
 ### 🔧 Tech Stack
@@ -259,8 +277,8 @@ Welcome to submit Issues and Pull Requests to improve this project!
 
 For issues, please check:
 - [Backend API Documentation](./README_BACKEND.md)
-- [AWS Deployment Guide](./AWS_DEPLOYMENT.md)
-- [Quick Start Guide](./QUICK_START.md)
+- [AWS Deployment Guide](./docs/AWS_DEPLOYMENT.md)
+- [Quick Start Guide](./docs/QUICK_START.md)
 
 ---
 
@@ -312,7 +330,7 @@ For issues, please check:
 
 #### 方式一：纯前端模式（无需服务器）
 
-1. 直接在浏览器中打开 `login.html` 或 `index.html`
+1. 直接在浏览器中打开 `frontend/login.html` 或 `frontend/index.html`
 2. 使用默认账户登录：`admin` / `admin123`
 3. 开始使用！
 
@@ -321,6 +339,9 @@ For issues, please check:
 ##### 1. 启动后端服务器
 
 ```bash
+# 进入后端目录
+cd backend
+
 # 安装依赖
 npm install
 
@@ -332,7 +353,7 @@ npm start
 
 ##### 2. 配置前端
 
-在 `login.html` 的 `<head>` 部分添加：
+在 `frontend/login.html` 的 `<head>` 部分添加：
 
 ```html
 <script>
@@ -346,7 +367,7 @@ npm start
 
 ##### 3. 打开前端
 
-在浏览器中打开 `login.html`，注册新账户或使用默认账户登录。
+在浏览器中打开 `frontend/login.html`，注册新账户或使用默认账户登录。
 
 ### 📖 使用指南
 
@@ -391,13 +412,16 @@ npm start
 
 系统支持部署到 AWS 免费层，详细部署指南请查看：
 
-- [AWS 部署指南](./AWS_DEPLOYMENT.md)
-- [快速开始指南](./QUICK_START.md)
+- [AWS 部署指南](./docs/AWS_DEPLOYMENT.md)
+- [快速开始指南](./docs/QUICK_START.md)
 - [后端 API 文档](./README_BACKEND.md)
 
 #### 快速部署
 
 ```bash
+# 进入后端目录
+cd backend
+
 # 使用 Elastic Beanstalk
 eb init
 eb create word-memory-env --instance-type t2.micro
@@ -409,28 +433,42 @@ eb deploy
 
 ```
 WORDS MEMORY/
-├── 前端文件
-│   ├── index.html          # 主页面
-│   ├── login.html          # 登录页面
-│   ├── styles.css          # 主样式
-│   ├── login.css           # 登录页面样式
-│   ├── script.js           # 主逻辑
-│   ├── login.js            # 登录逻辑
-│   └── data.js             # 数据管理
-├── 后端文件
-│   ├── server.js           # Express 服务器
-│   ├── package.json        # Node.js 依赖
-│   └── Procfile            # 部署配置
-├── 文档
-│   ├── README.md           # 本文件
-│   ├── README_EN.md        # 英文文档
-│   ├── README_BACKEND.md   # 后端 API 文档
-│   ├── AWS_DEPLOYMENT.md   # AWS 部署指南
-│   └── QUICK_START.md      # 快速开始
-└── 示例数据
-    ├── sample_words.json
-    ├── sample_words.csv
-    └── sample_words.txt
+├── frontend/              # 前端文件
+│   ├── index.html         # 主页面
+│   ├── login.html         # 登录页面
+│   ├── admin.html         # 管理页面
+│   ├── excel-converter.html  # Excel转换器页面
+│   ├── styles.css         # 主样式
+│   ├── login.css          # 登录页面样式
+│   ├── converter-styles.css  # 转换器样式
+│   ├── script.js          # 主逻辑
+│   ├── login.js           # 登录逻辑
+│   ├── admin.js           # 管理逻辑
+│   ├── converter-script.js  # 转换器逻辑
+│   └── data.js            # 数据管理
+│
+├── backend/               # 后端文件
+│   ├── server.js          # Express 服务器
+│   ├── package.json       # Node.js 依赖
+│   └── Procfile           # 部署配置
+│
+├── docs/                  # 文档
+│   ├── README_EN.md       # 英文文档
+│   ├── README_BACKEND.md  # 后端 API 文档
+│   ├── AWS_DEPLOYMENT.md  # AWS 部署指南
+│   ├── QUICK_START.md     # 快速开始
+│   └── converter-README.md  # 转换器文档
+│
+├── samples/               # 示例数据文件
+│   ├── sample_words.json  # JSON格式示例
+│   ├── sample_words.csv   # CSV格式示例
+│   ├── sample_words.txt   # TXT格式示例
+│   └── sample_excel_words.csv  # Excel示例
+│
+├── README.md              # 本文件（主文档）
+├── README_BACKEND.md      # 后端 API 文档
+├── .gitignore             # Git忽略文件
+└── data.json              # 数据配置文件（可选）
 ```
 
 ### 🔧 技术栈
@@ -519,8 +557,8 @@ MIT License - 可自由使用和修改
 
 如有问题，请查看：
 - [后端 API 文档](./README_BACKEND.md)
-- [AWS 部署指南](./AWS_DEPLOYMENT.md)
-- [快速开始指南](./QUICK_START.md)
+- [AWS 部署指南](./docs/AWS_DEPLOYMENT.md)
+- [快速开始指南](./docs/QUICK_START.md)
 
 ---
 

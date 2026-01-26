@@ -49,3 +49,6 @@ Thumbs.db
 word_memory_data_*.json
 user_data_*.json
 backups/
+
+# 旧的嵌套文件夹（重复文件，可删除）
+WORDS MEMORY/
